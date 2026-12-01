@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="t-glowhero t-pill t-cards t-nextglow">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -320,6 +320,59 @@ tailwind.config = {
   .next-tile:hover{ background:#123059; }
   .next-tile:hover .next-arrow{ transform:translateX(4px); color:#d9b877; }
   .next-arrow{ transition:transform .25s ease, color .25s ease; }
+  /* ===== 세련된 템플릿 (쇼츠 도우미 사이트에서 가져와 남색·금색으로 맞춤) =====
+     <html> 의 클래스로 켠다: t-glowhero t-pill t-cards t-nextglow (head.html) */
+
+  /* 2. 첫 화면: 빛 번짐 + 금색 그라데이션 제목 + 알약 배지 + 유리 상자 */
+  html.t-glowhero #home::before{
+    content:''; position:absolute; left:-5%; top:5%; width:75%; height:90%; z-index:1; pointer-events:none;
+    background:
+      radial-gradient(closest-side at 35% 45%, rgba(217,184,119,.22), transparent),
+      radial-gradient(closest-side at 70% 70%, rgba(163,40,58,.20), transparent),
+      radial-gradient(closest-side at 20% 80%, rgba(90,122,166,.22), transparent);
+    filter:blur(30px);
+  }
+  html.t-glowhero #home h1 .text-gold-300{
+    background:linear-gradient(90deg,#f6e3b8 0%,#d9b877 45%,#e9a7a0 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  html.t-glowhero #home > div.relative > div:first-child{
+    display:inline-flex; align-items:center; gap:.55rem; padding:.4rem .95rem; border-radius:9999px;
+    border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); letter-spacing:.22em;
+  }
+  html.t-glowhero #home > div.relative > div:first-child::before{ content:''; width:6px; height:6px; border-radius:50%; background:#d9b877; box-shadow:0 0 10px #d9b877; }
+  html.t-glowhero #home .border-l-2{
+    position:relative; border:1px solid rgba(255,255,255,.12) !important; border-radius:16px; padding:1rem 1.25rem;
+    background:rgba(255,255,255,.04); box-shadow:0 0 0 1px rgba(217,184,119,.08), 0 0 48px -6px rgba(217,184,119,.25);
+  }
+  html.t-glowhero #home a.bg-gold-500{ background:#fff; color:#06142a; border-radius:9999px !important; padding-left:1.75rem; padding-right:1.75rem; }
+  html.t-glowhero #home a.bg-gold-500:hover{ background:#f3eee2; }
+  html.t-glowhero #home a.border{ border-radius:9999px !important; border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.04); }
+
+  /* 3. 알약 모양 버튼 (본문 전체) */
+  html.t-pill main a.rounded-lg, html.t-pill main button.rounded-lg, html.t-pill #mobileMenu a.rounded-lg,
+  html.t-pill main button[type="submit"]{ border-radius:9999px !important; }
+
+  /* 4. 둥근 카드 + 살짝 떠오르기 */
+  html.t-cards #about ol{ border-top:0 !important; display:grid; gap:.75rem; }
+  html.t-cards #about ol li{ background:#fff; border:1px solid #e3e7ee !important; border-radius:16px; padding:1.15rem 1.25rem; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  html.t-cards #about ol li:hover{ transform:translateY(-3px); border-color:#d9b877 !important; box-shadow:0 16px 32px -18px rgba(6,20,42,.45); }
+  html.t-cards #program .bg-navy-900{ border-radius:20px; }
+  html.t-cards #program .border-t-2.border-navy-900{ border-top:0 !important; gap:.75rem; }
+  html.t-cards #program .border-t-2.border-navy-900 > div{ background:#fff; border:1px solid #e3e7ee !important; border-radius:16px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  html.t-cards #program .border-t-2.border-navy-900 > div:hover{ transform:translateY(-3px); border-color:#d9b877 !important; box-shadow:0 16px 32px -18px rgba(6,20,42,.45); }
+
+  /* 5. 마지막 안내: 빛 번짐 배경 + 둥근 유리 타일 */
+  html.t-nextglow #next-steps{ position:relative; overflow:hidden; background:#06142a; }
+  html.t-nextglow #next-steps::before{
+    content:''; position:absolute; left:50%; top:50%; width:820px; height:340px; transform:translate(-50%,-50%); pointer-events:none;
+    background:linear-gradient(90deg,#d9b877,#a3283a 55%,#5a7aa6); filter:blur(120px); opacity:.28; border-radius:50%;
+  }
+  html.t-nextglow #next-steps > div{ position:relative; z-index:1; text-align:center; }
+  html.t-nextglow #next-steps .sec-label{ justify-content:center; }
+  html.t-nextglow #next-steps ul{ gap:.75rem !important; background:transparent !important; border:0 !important; text-align:left; }
+  html.t-nextglow #next-steps .next-tile{ border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(6px); }
+  html.t-nextglow #next-steps .next-tile:hover{ background:rgba(255,255,255,.10); border-color:rgba(217,184,119,.55); }
 </style>
 </head>
 <body>
